@@ -1,0 +1,45 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: web-app
+  namespace: final
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: web-app
+  template:
+    metadata:
+      labels:
+        app: web-app
+    spec:
+      containers:
+        - name: web-app
+          image: 612227382563.dkr.ecr.us-east-1.amazonaws.com/clo835-final-app:v5
+          ports:
+            - containerPort: 81
+          env:
+            # 🔴 HARD‑CODE DB SETTINGS THAT WE JUST VERIFIED FROM C9
+            - name: DBHOST
+              value: "mysql"
+            - name: DBUSER
+              value: "root"
+            - name: DBPWD
+              value: "password"
+
+            # ✅ Keep your UI customizations
+            - name: BG_IMAGE_URL
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: BG_IMAGE_URL
+            - name: STUDENT_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: STUDENT_NAME
+            - name: APP_COLOR
+              valueFrom:
+                configMapKeyRef:
+                  name: app-config
+                  key: APP_COLOR

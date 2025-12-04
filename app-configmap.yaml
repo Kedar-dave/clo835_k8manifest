@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: app-config
+  namespace: final
+data:
+  # DB settings used by app.py
+  DBHOST: "mysql"
+  DBPORT: "3306"
+  DATABASE: "employees"
+
+  # Color used by APP_COLOR in app.py
+  APP_COLOR: "lime"
+
+  # What app.py actually reads for the background + name:
+  BG_IMAGE_URL: "https://clo835-final-bg-jay-612227382563.s3.us-east-1.amazonaws.com/bg.jpg"
+  STUDENT_NAME: "Kedar - Devarshi - Jay"
+
+  # Extra info (not required by app.py, but ok)
+  BG_BUCKET_NAME: "clo835-final-bg-jay-612227382563"
+  BG_OBJECT_KEY: "bg.jpeg"
+  AWS_REGION: "us-east-1"
+  NAME_HEADER: "Kedar - Devarshi - Jay"
